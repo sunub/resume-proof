@@ -34,6 +34,12 @@
 
 기존 코드의 도구 간 직접 import는 이 규칙 이전에 만들어졌다. 건드리는 파일에서만 규칙에 맞게 고치고, 규칙 때문에 관련 없는 파일을 대규모로 바꾸지 않는다.
 
+## 멀티 에이전트는 스크립트가 아니라 rex 스킬로 구동한다
+
+멀티 에이전트 기능을 구현할 때 에이전트의 실행, 지시, 상태 감시, 반복, 피드백, 리뷰를 스크립트로 자동화하지 않는다. 감독관(Claude)이 `rex` 스킬로 직접 구동하고 판단한다. 스크립트에 판단을 넣으면 감독이 루프 밖으로 밀려나 실패를 반복하고, 종료 알림도 하네스에 전달되지 않는다.
+
+스크립트는 판단이 필요 없고 매번 같아야 하는 결정론 검사(worktree 준비, 범위·제목·타입·테스트 검사, 이벤트 필터)로만 쓴다. 이런 스크립트는 에이전트를 실행하거나 반복을 돌리지 않고 결과만 출력한다. 절차와 금지 사항은 `docs/multi-agent-supervision.md`를 따른다.
+
 ## teaching_guidelines
 
 - The user is constantly learning new systems and domains. Whenever introducing a core term that the user is likely unfamiliar with, briefly explain it in 1-2 sentences and move on.</rule>

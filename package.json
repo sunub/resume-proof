@@ -14,8 +14,11 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "pdf-lib": "^1.17.1",
-    "pdfjs-dist": "^6.5.438",
     "playwright": "^1.65.2",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "kiwi-nlp": "^0.25.0",
+    "pdfjs-dist": "^6.5.438"
   }
 }
