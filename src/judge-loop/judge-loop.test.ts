@@ -93,6 +93,7 @@ test("runLoop stops immediately with passed on iteration 1 without calling revis
     iterations: 1,
     finalMedian: 4.0,
     missingMaterials: [],
+    uncertain: false,
   });
   assert.equal(reviseCalls, 0);
   assert.equal(requiredCalls, 0);
@@ -125,6 +126,7 @@ test("runLoop revises across multiple iterations and passes when threshold is me
     iterations: 3,
     finalMedian: 4.1,
     missingMaterials: [],
+    uncertain: false,
   });
   assert.deepEqual(revised, [
     { iteration: 1, missing: ["정량 지표"] },
@@ -159,6 +161,7 @@ test("runLoop does not pass on uncertain high median and stops with stagnated if
     iterations: 2,
     finalMedian: 3.6,
     missingMaterials: ["정량 지표"],
+    uncertain: false,
   });
   assert.deepEqual(revised, [{ iteration: 1, missing: ["정량 지표"] }]);
 });
@@ -189,6 +192,7 @@ test("runLoop passes on iteration 2 after an uncertain high-median iteration 1",
     iterations: 2,
     finalMedian: 4.2,
     missingMaterials: [],
+    uncertain: false,
   });
   assert.deepEqual(revised, [{ iteration: 1, missing: ["근거 자료"] }]);
 });
@@ -215,6 +219,7 @@ test("runLoop stops with stagnated when improvement equals or falls below stagna
     iterations: 2,
     finalMedian: 4.1,
     missingMaterials: [],
+    uncertain: false,
   });
 });
 
@@ -249,6 +254,7 @@ test("runLoop stops with max-iterations and returns missingMaterials without rev
     iterations: 3,
     finalMedian: 3.5,
     missingMaterials: ["운영 지표", "설계 문서"],
+    uncertain: false,
   });
   assert.deepEqual(judgedIterations, [1, 2, 3]);
   assert.deepEqual(revisedIterations, [1, 2]);
@@ -275,6 +281,7 @@ test("runLoop returns empty missingMaterials when requiredMaterials is omitted",
     iterations: 2,
     finalMedian: 3.0,
     missingMaterials: [],
+    uncertain: false,
   });
   assert.deepEqual(revisedMissing, [[]]);
 });
@@ -292,4 +299,73 @@ test("runLoop throws when maxIterations is not a positive integer", async () => 
       async () => {},
     ),
   );
+});
+
+test("runLoop reports uncertain true when it stagnates on an uncertain final iteration", async () => {
+  const rounds = [
+    [2.0, 2.5, 3.0],
+    [1.0, 2.6, 4.0],
+  ];
+
+  const result = await runLoop(
+    { threshold: 4.5, maxIterations: 5, stagnationDelta: 0.2, uncertainDeviation: 1.0 },
+    async (iteration) => rounds[iteration - 1],
+    async () => {},
+  );
+
+  assert.deepEqual(result, {
+    status: "stagnated",
+    iterations: 2,
+    finalMedian: 2.6,
+    missingMaterials: [],
+    uncertain: true,
+  });
+});
+
+test("runLoop reports uncertain false when it stagnates on a certain final iteration", async () => {
+  const rounds = [
+    [2.4, 2.5, 2.6],
+    [2.5, 2.6, 2.7],
+  ];
+
+  const result = await runLoop(
+    { threshold: 4.5, maxIterations: 5, stagnationDelta: 0.2, uncertainDeviation: 1.0 },
+    async (iteration) => rounds[iteration - 1],
+    async () => {},
+  );
+
+  assert.equal(result.status, "stagnated");
+  assert.equal(result.uncertain, false);
+});
+
+test("runLoop reports uncertain true when it reaches max-iterations on an uncertain final iteration", async () => {
+  const rounds = [
+    [2.4, 2.5, 2.6],
+    [1.0, 3.0, 5.0],
+  ];
+
+  const result = await runLoop(
+    { threshold: 4.5, maxIterations: 2, stagnationDelta: 0.1, uncertainDeviation: 1.0 },
+    async (iteration) => rounds[iteration - 1],
+    async () => {},
+  );
+
+  assert.deepEqual(result, {
+    status: "max-iterations",
+    iterations: 2,
+    finalMedian: 3.0,
+    missingMaterials: [],
+    uncertain: true,
+  });
+});
+
+test("runLoop reports uncertain false when it passes", async () => {
+  const result = await runLoop(
+    { threshold: 4.0, maxIterations: 2, stagnationDelta: 0.1, uncertainDeviation: 1.0 },
+    async () => [4.1, 4.2, 4.3],
+    async () => {},
+  );
+
+  assert.equal(result.status, "passed");
+  assert.equal(result.uncertain, false);
 });
