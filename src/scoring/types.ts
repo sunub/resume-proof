@@ -1,6 +1,6 @@
 export type Anchors = { excellent: number; pass: number; poor: number };
 
-export type EvidenceGrade = "primary" | "study" | "design-proposal";
+import type { EvidenceGrade } from "../shared/evidence/evidence-grade.ts";
 
 export type ItemConfig = {
   weight: number;
