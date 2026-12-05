@@ -1,0 +1,7 @@
+r1 PRO: STATUS: HOLD
+r1 CON: STATUS: HOLD
+r2 PRO: STATUS: HOLD
+r2 CON: STATUS: HOLD
+r3 PRO: STATUS: CONVINCED(v1 단일 외부 경로 단순화 및 로컬 ONNX 교차의 골든셋 입증 후 보류, Claude 비전 API 한계와 Buçinca et al. CSCW 2021 인지 마찰 상한에 따른 핵심 사실 요약 표 능동 HITL 및 원본 폴백, det bbox 기반 오프라인 LAYOUT_AMBIGUOUS 차단과 Python 사이드카 완전 배제)
+CONVINCED PRO r3
+FINISHED

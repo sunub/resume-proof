@@ -1,0 +1,21 @@
+{
+  "name": "resume-ops",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test \"src/**/*.test.ts\" \"tests/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "golden:build": "node golden/build.mjs",
+    "golden:verify": "node golden/verify.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "playwright": "^1.65.2",
+    "typescript": "^7.0.2"
+  }
+}

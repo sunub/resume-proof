@@ -1,0 +1,20 @@
+{
+  "id": "g08-partial-scan",
+  "docType": "resume",
+  "description": "1쪽은 텍스트, 2쪽은 이미지. 일부 페이지 침묵 누락 검사",
+  "hazards": [
+    "partial_no_text_layer"
+  ],
+  "gate": {
+    "status": "WARN_PARTIAL_EXTRACTION",
+    "reasons": [
+      "EMPTY_PAGES"
+    ],
+    "pages": [
+      2
+    ]
+  },
+  "expectedTextPages": [
+    1
+  ]
+}

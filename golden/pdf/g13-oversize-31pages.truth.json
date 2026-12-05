@@ -1,0 +1,15 @@
+{
+  "id": "g13-oversize-31pages",
+  "docType": "resume",
+  "description": "31쪽 문서. 이력서 페이지 상한(30쪽, 추정) 초과 검사",
+  "hazards": [
+    "page_limit"
+  ],
+  "gate": {
+    "status": "REJECT_LIMIT",
+    "reasons": [
+      "PAGE_LIMIT_EXCEEDED"
+    ],
+    "note": "상한 값은 추정이며 설정으로 변경 가능"
+  }
+}

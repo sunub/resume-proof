@@ -1,0 +1,44 @@
+{
+  "id": "g05-portfolio-slides",
+  "docType": "portfolio",
+  "description": "16:9 슬라이드. 아키텍처 다이어그램과 차트 축 라벨 텍스트 포함",
+  "hazards": [
+    "slide_16_9",
+    "diagram_text",
+    "chart_labels"
+  ],
+  "gate": {
+    "status": "PASS",
+    "reasons": [],
+    "flags": [
+      "HAS_VISUAL_EVIDENCE"
+    ]
+  },
+  "claims": [
+    {
+      "text": "검색 정확도(MRR) 0.65에서 0.83",
+      "values": [
+        "0.65",
+        "0.83"
+      ]
+    }
+  ],
+  "diagramText": [
+    "Client",
+    "API Gateway",
+    "Redis",
+    "Vector Store",
+    "p95 12ms",
+    "개선 전",
+    "개선 후",
+    "MRR",
+    "0.65",
+    "0.83"
+  ],
+  "bodyText": [
+    "사내 문서 검색 RAG 정확도 개선",
+    "모델 정답이 흔들리는 문제를 평가 데이터셋 기반으로 해결한 사례입니다.",
+    "캐시와 벡터 검색을 분리해 지연을 낮췄습니다.",
+    "검색 정확도(MRR)가 0.65에서 0.83으로 개선되었습니다."
+  ]
+}

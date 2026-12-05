@@ -1,0 +1,15 @@
+{
+  "note": "PDF 합성 불가 항목. 실제 PDF(LaTeX, Word 등)에서만 나타나므로 실물 골든셋으로 보강해야 한다.",
+  "normalization": [
+    {
+      "id": "s01-latin-ligature",
+      "raw": "ﬁne-tuning, workﬂow, eﬃcient, oﬀline",
+      "expected": "fine-tuning, workflow, efficient, offline"
+    },
+    {
+      "id": "s02-nfd-hangul",
+      "raw": "프로젝트 경험",
+      "expected": "프로젝트 경험"
+    }
+  ]
+}

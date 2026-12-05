@@ -1,0 +1,117 @@
+[
+  {
+    "id": "g01-resume-row-pair",
+    "docType": "resume",
+    "description": "좌측 날짜·회사, 우측 역할·불릿의 행 페어링 이력서",
+    "hazards": [
+      "row_pairing"
+    ],
+    "expected": "PASS"
+  },
+  {
+    "id": "g02-resume-sidebar",
+    "docType": "resume",
+    "description": "좌측 사이드바(연락처·기술·학력) + 우측 경력 2단",
+    "hazards": [
+      "sidebar_two_column"
+    ],
+    "expected": "PASS"
+  },
+  {
+    "id": "g03-resume-single-link",
+    "docType": "resume",
+    "description": "1단, 우측정렬 날짜, 두 줄로 줄바꿈되는 링크 주석",
+    "hazards": [
+      "right_aligned_dates",
+      "multiline_link"
+    ],
+    "expected": "PASS"
+  },
+  {
+    "id": "g04-resume-letterspaced",
+    "docType": "resume",
+    "description": "자간이 넓은 의도적 제목('경 력 사 항'). 글리프 분절 게이트 오탐 검사용",
+    "hazards": [
+      "letter_spacing_headings",
+      "glyph_split_false_positive"
+    ],
+    "expected": "PASS"
+  },
+  {
+    "id": "g05-portfolio-slides",
+    "docType": "portfolio",
+    "description": "16:9 슬라이드. 아키텍처 다이어그램과 차트 축 라벨 텍스트 포함",
+    "hazards": [
+      "slide_16_9",
+      "diagram_text",
+      "chart_labels"
+    ],
+    "expected": "PASS"
+  },
+  {
+    "id": "g06-jd-contact",
+    "docType": "jd",
+    "description": "채용공고. 리크루터 연락처와 근무지 주소는 마스킹하면 안 됨",
+    "hazards": [
+      "recruiter_contact",
+      "workplace_address"
+    ],
+    "expected": "PASS"
+  },
+  {
+    "id": "g07-scanned-image-only",
+    "docType": "resume",
+    "description": "이미지만 있는 스캔본(텍스트 레이어 없음)",
+    "hazards": [
+      "no_text_layer"
+    ],
+    "expected": "FAIL_NEEDS_MARKDOWN"
+  },
+  {
+    "id": "g08-partial-scan",
+    "docType": "resume",
+    "description": "1쪽은 텍스트, 2쪽은 이미지. 일부 페이지 침묵 누락 검사",
+    "hazards": [
+      "partial_no_text_layer"
+    ],
+    "expected": "WARN_PARTIAL_EXTRACTION"
+  },
+  {
+    "id": "g09-broken-encoding",
+    "docType": "resume",
+    "description": "NFD 자모 분해 한글(NFC로 복구 가능) + 강희부수 혼입(복구 불가, 게이트 대상)",
+    "hazards": [
+      "nfd_jamo",
+      "kangxi_radicals"
+    ],
+    "expected": "WARN_ENCODING"
+  },
+  {
+    "id": "g10-hyphenless-wrap",
+    "docType": "resume",
+    "description": "좁은 칸에서 한글 단어 중간 줄바꿈(하이픈 없음). 병합 시 원문 복원 검사",
+    "hazards": [
+      "midword_linebreak"
+    ],
+    "expected": "PASS"
+  },
+  {
+    "id": "g11-rotated-link",
+    "docType": "resume",
+    "description": "페이지 Rotate=90 + 링크 주석 좌표 변환 검사",
+    "hazards": [
+      "page_rotate_90",
+      "multiline_link"
+    ],
+    "expected": "PASS"
+  },
+  {
+    "id": "g13-oversize-31pages",
+    "docType": "resume",
+    "description": "31쪽 문서. 이력서 페이지 상한(30쪽, 추정) 초과 검사",
+    "hazards": [
+      "page_limit"
+    ],
+    "expected": "REJECT_LIMIT"
+  }
+]

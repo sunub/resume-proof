@@ -1,0 +1,103 @@
+{
+  "id": "g02-resume-sidebar",
+  "docType": "resume",
+  "description": "좌측 사이드바(연락처·기술·학력) + 우측 경력 2단",
+  "hazards": [
+    "sidebar_two_column"
+  ],
+  "gate": {
+    "status": "PASS",
+    "reasons": []
+  },
+  "pairs": [
+    {
+      "company": "(주)가상테크",
+      "period": "2022.03 - 현재",
+      "role": "AI 엔지니어",
+      "bullets": [
+        "사내 문서 검색 RAG 파이프라인을 설계해 검색 정확도(MRR)를 0.65에서 0.83으로 개선했습니다.",
+        "응답 지연 p95를 1.2초에서 0.4초로 단축했고 월 추론 비용을 38% 절감했습니다.",
+        "평가 데이터셋 120건을 구축하고 CI에서 회귀 평가를 자동화했습니다."
+      ]
+    },
+    {
+      "company": "(주)예시소프트",
+      "period": "2019.01 - 2022.02",
+      "role": "백엔드 개발자",
+      "bullets": [
+        "주문 API를 Kotlin으로 재작성해 장애 건수를 월 14건에서 3건으로 줄였습니다.",
+        "배치 정산 시간을 6시간에서 55분으로 단축했습니다."
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "text": "검색 정확도(MRR) 0.65에서 0.83",
+      "values": [
+        "0.65",
+        "0.83"
+      ]
+    },
+    {
+      "text": "응답 지연 p95 1.2초에서 0.4초",
+      "values": [
+        "1.2초",
+        "0.4초"
+      ]
+    },
+    {
+      "text": "월 추론 비용 38% 절감",
+      "values": [
+        "38%"
+      ]
+    },
+    {
+      "text": "평가 데이터셋 120건",
+      "values": [
+        "120건"
+      ]
+    },
+    {
+      "text": "장애 건수 월 14건에서 3건",
+      "values": [
+        "14건",
+        "3건"
+      ]
+    },
+    {
+      "text": "배치 정산 6시간에서 55분",
+      "values": [
+        "6시간",
+        "55분"
+      ]
+    }
+  ],
+  "pii": [
+    {
+      "kind": "name",
+      "value": "한도윤"
+    },
+    {
+      "kind": "email",
+      "value": "doyun.han@example.com"
+    },
+    {
+      "kind": "phone",
+      "value": "010-0000-1234"
+    },
+    {
+      "kind": "profile_url",
+      "value": "https://github.com/doyun-han-sample"
+    }
+  ],
+  "mustKeepAdjacent": [
+    {
+      "anchor": "(주)가상테크",
+      "followedBy": "사내 문서 검색 RAG 파이프라인을 설계해 검색 정확도(MRR)를 0.65에서 0.83으로 개선했습니다."
+    },
+    {
+      "anchor": "(주)예시소프트",
+      "followedBy": "주문 API를 Kotlin으로 재작성해 장애 건수를 월 14건에서 3건으로 줄였습니다."
+    }
+  ]
+}

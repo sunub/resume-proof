@@ -1,0 +1,15 @@
+{
+  "id": "g07-scanned-image-only",
+  "docType": "resume",
+  "description": "이미지만 있는 스캔본(텍스트 레이어 없음)",
+  "hazards": [
+    "no_text_layer"
+  ],
+  "gate": {
+    "status": "FAIL_NEEDS_MARKDOWN",
+    "reasons": [
+      "ALL_PAGES_EMPTY"
+    ]
+  },
+  "expectedTextPages": []
+}

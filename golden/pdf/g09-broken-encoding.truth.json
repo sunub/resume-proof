@@ -1,0 +1,28 @@
+{
+  "id": "g09-broken-encoding",
+  "docType": "resume",
+  "description": "NFD 자모 분해 한글(NFC로 복구 가능) + 강희부수 혼입(복구 불가, 게이트 대상)",
+  "hazards": [
+    "nfd_jamo",
+    "kangxi_radicals"
+  ],
+  "gate": {
+    "status": "WARN_ENCODING",
+    "reasons": [
+      "KANGXI_RADICAL"
+    ]
+  },
+  "normalization": [
+    {
+      "raw": "프로젝트 경험",
+      "nfc": "프로젝트 경험"
+    },
+    {
+      "raw": "검색 정확도를 개선했습니다.",
+      "nfc": "검색 정확도를 개선했습니다."
+    }
+  ],
+  "unrecoverable": [
+    "⽂서 ⼈공지능 ⼀부"
+  ]
+}

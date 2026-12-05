@@ -1,0 +1,22 @@
+{
+  "id": "g06-jd-contact",
+  "docType": "jd",
+  "description": "채용공고. 리크루터 연락처와 근무지 주소는 마스킹하면 안 됨",
+  "hazards": [
+    "recruiter_contact",
+    "workplace_address"
+  ],
+  "gate": {
+    "status": "PASS",
+    "reasons": []
+  },
+  "requirements": [
+    "Python 및 PyTorch 실무 경험 3년 이상",
+    "검색 또는 추천 시스템 운영 경험"
+  ],
+  "keep": [
+    "recruit@example.com",
+    "02-0000-5678",
+    "서울특별시 가상구 예시로 123, 4층"
+  ]
+}

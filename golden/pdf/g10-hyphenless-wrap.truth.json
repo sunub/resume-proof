@@ -1,0 +1,17 @@
+{
+  "id": "g10-hyphenless-wrap",
+  "docType": "resume",
+  "description": "좁은 칸에서 한글 단어 중간 줄바꿈(하이픈 없음). 병합 시 원문 복원 검사",
+  "hazards": [
+    "midword_linebreak"
+  ],
+  "gate": {
+    "status": "PASS",
+    "reasons": []
+  },
+  "originalSentences": [
+    "사내 문서 검색 RAG 파이프라인을 설계해 검색 정확도(MRR)를 0.65에서 0.83으로 개선했습니다.",
+    "응답 지연 p95를 1.2초에서 0.4초로 단축했고 월 추론 비용을 38% 절감했습니다.",
+    "평가 데이터셋 120건을 구축하고 CI에서 회귀 평가를 자동화했습니다."
+  ]
+}

@@ -1,0 +1,4 @@
+r1 CON: STATUS: HOLD
+r2 PRO: STATUS: CONVINCED(PDF 어댑터와 공통 분석 계층 분리, 한국어 PDF 골든셋 실측 전 추출기 사전 확정 보류 및 .docx 직접 지원, 행 페어링 파괴 위험에 따른 커스텀 XY-Cut 철회, 문서 유형별 폴백 분기 및 HAS_VISUAL_EVIDENCE, 페이지별 커버리지·강희부수·ToUnicode 언어분포 기반 게이트 개선, Kiwi 유휴 TTL 온디맨드 워커 및 하이픈 없는 한글 줄바꿈 처리, cross-page 지원 블록 단위 Provenance, privacy-guard 실코드 근거에 맞춘 문서 유형별 계층적 PII 정책)
+CONVINCED by PRO at r2
+FINISHED
