@@ -3,6 +3,7 @@ set -u
 NAME="$1"
 MAX_ITER="${2:-3}"
 ITER_TIMEOUT="${3:-1500}"
+AGY_MODEL="${AGY_MODEL:-claude-sonnet-5-5-medium}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WT="$ROOT-wt/$NAME"
 TASK="work/tasks/$NAME.md"
@@ -135,7 +136,7 @@ git -C "$ROOT" worktree add -q "$WT" -b "worker/$NAME" || finish false "worktree
 cp -Rc "$ROOT/node_modules" "$WT/node_modules" || finish false "node-modules-clone-failed"
 log "worktree ready"
 
-BLOCK="$(rex run --json --split=below --focus=false --label "agy-$NAME" -c "$WT" -- agy | python3 -c 'import sys,json;print(json.load(sys.stdin)["block_ids"][0])')"
+BLOCK="$(rex run --json --split=below --focus=false --label "agy-$NAME" -c "$WT" -- agy --model "$AGY_MODEL" | python3 -c 'import sys,json;print(json.load(sys.stdin)["block_ids"][0])')"
 [ -n "$BLOCK" ] || finish false "rex-run-failed"
 log "agy block $BLOCK"
 
@@ -171,6 +172,9 @@ for ITER in $(seq 1 "$MAX_ITER"); do
   if [ "$TURN_STATE" = "error" ]; then
     rex capture -b "$BLOCK" --trim > "$OUT/error-screen-$ITER.txt" 2>&1
     rex block call -b "$BLOCK" program_status > "$OUT/error-status-$ITER.json" 2>&1
+    if grep -qiE "quota|rate limit|resets in" "$OUT/error-status-$ITER.json"; then
+      finish false "agy-quota"
+    fi
     log "iteration $ITER: agy reported error, evidence saved, verifying anyway"
   fi
   if verify; then
