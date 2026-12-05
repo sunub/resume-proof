@@ -1,0 +1,41 @@
+{
+  "threshold": 4.0,
+  "gates": { "fact": { "enabled": true }, "consistency": { "enabled": true } },
+  "items": {
+    "lcp-seconds": {
+      "weight": 0.1,
+      "anchors": { "excellent": 1.2, "pass": 2.5, "poor": 4.0 },
+      "evidenceGrade": "primary"
+    },
+    "cls": {
+      "weight": 0.05,
+      "anchors": { "excellent": 0.05, "pass": 0.1, "poor": 0.25 },
+      "evidenceGrade": "primary"
+    },
+    "mobile-fit": {
+      "weight": 0.1,
+      "anchors": { "excellent": 0, "pass": 0.5, "poor": 1 },
+      "evidenceGrade": "primary"
+    },
+    "small-target-ratio": {
+      "weight": 0.1,
+      "anchors": { "excellent": 0, "pass": 0.05, "poor": 0.3 },
+      "evidenceGrade": "primary"
+    },
+    "ux-loop": {
+      "weight": 0.2,
+      "anchors": { "excellent": 5, "pass": 4, "poor": 2 },
+      "evidenceGrade": "design-proposal"
+    },
+    "persuasion-loop": {
+      "weight": 0.25,
+      "anchors": { "excellent": 5, "pass": 4, "poor": 2 },
+      "evidenceGrade": "design-proposal"
+    },
+    "cold-reader-loop": {
+      "weight": 0.2,
+      "anchors": { "excellent": 5, "pass": 4, "poor": 2 },
+      "evidenceGrade": "design-proposal"
+    }
+  }
+}

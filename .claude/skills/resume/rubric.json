@@ -1,0 +1,36 @@
+{
+  "threshold": 4.0,
+  "gates": { "fact": { "enabled": true }, "consistency": { "enabled": true } },
+  "items": {
+    "achievement-ratio": {
+      "weight": 0.25,
+      "anchors": { "excellent": 0.8, "pass": 0.6, "poor": 0.2 },
+      "evidenceGrade": "design-proposal"
+    },
+    "quantified-metrics": {
+      "weight": 0.15,
+      "anchors": { "excellent": 8, "pass": 5, "poor": 2 },
+      "evidenceGrade": "design-proposal"
+    },
+    "job-fit-coverage": {
+      "weight": 0.25,
+      "anchors": { "excellent": 0.95, "pass": 0.85, "poor": 0.5 },
+      "evidenceGrade": "design-proposal"
+    },
+    "problem-solving-evidence": {
+      "weight": 0.15,
+      "anchors": { "excellent": 4, "pass": 3, "poor": 1 },
+      "evidenceGrade": "design-proposal"
+    },
+    "top-scan": {
+      "weight": 0.1,
+      "anchors": { "excellent": 5, "pass": 4, "poor": 2 },
+      "evidenceGrade": "design-proposal"
+    },
+    "readability": {
+      "weight": 0.1,
+      "anchors": { "excellent": 5, "pass": 4, "poor": 2 },
+      "evidenceGrade": "design-proposal"
+    }
+  }
+}
