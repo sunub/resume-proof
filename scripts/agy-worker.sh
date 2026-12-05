@@ -169,7 +169,9 @@ for ITER in $(seq 1 "$MAX_ITER"); do
     finish false "blocked:$TURN_KIND"
   fi
   if [ "$TURN_STATE" = "error" ]; then
-    finish false "agy-error"
+    rex capture -b "$BLOCK" --trim > "$OUT/error-screen-$ITER.txt" 2>&1
+    rex block call -b "$BLOCK" program_status > "$OUT/error-status-$ITER.json" 2>&1
+    log "iteration $ITER: agy reported error, evidence saved, verifying anyway"
   fi
   if verify; then
     git -C "$WT" add -A -- $ALLOW
