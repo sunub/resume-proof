@@ -3,9 +3,9 @@ import type { Claim, ClaimKind } from "../shared/claim/claim.ts";
 import { findNumbers, findPeriods } from "../shared/claim/find-values.ts";
 import { normalizeValue } from "../shared/claim/normalize.ts";
 import { ROLE_VERB_STEMS } from "../shared/claim/role-verb.ts";
+import { buildVerbFormPattern } from "../shared/claim/verb-form.ts";
 
-const VERB_ENDINGS = "하여|하며|하고|하|했|해|한|함|할|됨|되";
-const ROLE_VERB_PATTERN = new RegExp(`(${ROLE_VERB_STEMS.join("|")})(?=${VERB_ENDINGS})`, "g");
+const ROLE_VERB_PATTERN = buildVerbFormPattern(ROLE_VERB_STEMS, "g");
 
 const findRoleVerbs = (text: string): string[] => [...text.matchAll(ROLE_VERB_PATTERN)].map((match) => match[1] ?? "");
 

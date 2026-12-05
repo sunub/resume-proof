@@ -59,6 +59,11 @@ test("개발자, 지원서, 참여자는 role-verb가 아니다", () => {
   assert.deepEqual(roleVerbs("구현체"), []);
 });
 
+test("명사형 역할 동사 줄도 role-verb로 잡는다", () => {
+  assert.deepEqual(roleVerbs("RAG 파이프라인 설계 및 구축"), ["설계"]);
+  assert.deepEqual(roleVerbs("지원서 작성").filter((value) => value === "지원"), []);
+});
+
 const blocks = [block("a", "Rust 로 서버를 작성"), block("b", "(주)가상 테크 에서 근무")];
 
 test("제공된 Claim은 처음 포함하는 블록에 붙는다", () => {
