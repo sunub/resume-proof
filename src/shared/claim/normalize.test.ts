@@ -20,6 +20,21 @@ const cases: [ClaimKind, string, string][] = [
   ["period", "2023년 3월", "2023-03"],
   ["period", "2023/3", "2023-03"],
   ["period", "2023", "2023"],
+  ["number", "3천5백만", "35000000"],
+  ["number", "3500만", "35000000"],
+  ["number", "35,000,000", "35000000"],
+  ["number", "1억2천만", "120000000"],
+  ["number", "2억5천만", "250000000"],
+  ["number", "3,500만", "35000000"],
+  ["number", "38%", "38%"],
+  ["number", "1.2초", "1.2초"],
+  ["number", "2배", "2x"],
+  ["period", "2023.03.15", "2023-03"],
+  ["period", "2023-03-15", "2023-03"],
+  ["period", "2023년 3월 15일", "2023-03"],
+  ["period", "2023/3/5", "2023-03"],
+  ["period", "분기 말", "분기 말"],
+  ["number", "abc 3천", "abc3천"],
   ["company", "  (주) Naver  Labs ", "naver labs"],
   ["company", "㈜카카오", "카카오"],
   ["company", "주식회사 토스", "토스"],
@@ -37,6 +52,13 @@ const claim = (kind: ClaimKind, value: string) => ({ kind, value, normalized: ""
 
 test("같은 종류이고 정규화 값이 같으면 동치다", () => {
   assert.equal(claimsEquivalent(claim("number", "3천만"), claim("number", "30,000,000")), true);
+});
+
+test("새 정규화 형태에서도 다른 값은 동치가 아니다", () => {
+  assert.notEqual(normalizeValue("number", "3천5백만"), normalizeValue("number", "3천만"));
+  assert.notEqual(normalizeValue("period", "2023.03.15"), normalizeValue("period", "2023.04"));
+  assert.notEqual(normalizeValue("number", "1억2천만"), normalizeValue("number", "1억"));
+  assert.notEqual(normalizeValue("period", "2023.0315"), normalizeValue("period", "2023.03"));
 });
 
 test("종류가 다르면 동치가 아니다", () => {
