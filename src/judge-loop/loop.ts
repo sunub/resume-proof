@@ -19,6 +19,7 @@ export type LoopResult = {
   iterations: number;
   finalMedian: number;
   missingMaterials: string[];
+  uncertain: boolean;
 };
 
 const readMissingMaterials = (config: LoopConfig): string[] =>
@@ -47,6 +48,7 @@ export const runLoop = async (
         iterations: iteration,
         finalMedian: median,
         missingMaterials: [],
+        uncertain: false,
       };
     }
 
@@ -59,6 +61,7 @@ export const runLoop = async (
         iterations: iteration,
         finalMedian: median,
         missingMaterials: readMissingMaterials(config),
+        uncertain,
       };
     }
 
@@ -68,6 +71,7 @@ export const runLoop = async (
         iterations: iteration,
         finalMedian: median,
         missingMaterials: readMissingMaterials(config),
+        uncertain,
       };
     }
 
