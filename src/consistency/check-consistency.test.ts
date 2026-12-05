@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Claim, ClaimKind } from "../shared/claim/claim.ts";
 import { checkConsistency } from "./check-consistency.ts";
-import { roleVerbStrength } from "./role-verb-strength.ts";
+import { roleVerbStrength } from "../shared/claim/role-verb.ts";
 
 const claim = (kind: ClaimKind, value: string, blockId: string): Claim => ({
   kind,

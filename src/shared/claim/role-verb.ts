@@ -1,4 +1,4 @@
-import { normalizeValue } from "../shared/claim/normalize.ts";
+import { normalizeValue } from "./normalize.ts";
 
 const STRENGTH_BY_VERB: Record<string, number> = {
   참여: 1,
@@ -14,6 +14,8 @@ const STRENGTH_BY_VERB: Record<string, number> = {
   리드: 3,
   총괄: 3,
 };
+
+export const ROLE_VERB_STEMS: string[] = Object.keys(STRENGTH_BY_VERB);
 
 export const roleVerbStrength = (value: string): number | undefined => {
   const key = normalizeValue("role-verb", value);
