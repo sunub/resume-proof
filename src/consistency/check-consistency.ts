@@ -1,7 +1,7 @@
 import type { Claim } from "../shared/claim/claim.ts";
 import { claimsEquivalent } from "../shared/claim/equivalence.ts";
 import type { Violation, ViolationRule } from "../shared/verdict/verdict.ts";
-import { roleVerbStrength } from "./role-verb-strength.ts";
+import { roleVerbStrength } from "../shared/claim/role-verb.ts";
 import type { ConsistencyResult, ConsistencyWarning } from "./types.ts";
 
 const MISMATCH_RULE: Partial<Record<Claim["kind"], ViolationRule>> = {
