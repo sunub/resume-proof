@@ -1,5 +1,5 @@
 import * as pdfjs from "pdfjs-dist/legacy/build/pdf.mjs";
-import type { Block } from "../shared/document/block.ts";
+import type { Block, BlockLayout } from "../shared/document/block.ts";
 import { classifyPdf } from "./classify-pdf.ts";
 
 export type PositionedItem = {
@@ -48,10 +48,28 @@ const joinLine = (line: PositionedItem[]): string => {
   return joined.trim();
 };
 
-export const buildLineTexts = (items: PositionedItem[]): string[] =>
+const roundTenth = (value: number): number => Math.round(value * 10) / 10;
+
+const measureLine = (line: PositionedItem[]): BlockLayout => {
+  const heights = line.map((item) => item.height);
+  const maxHeight = Math.max(...heights);
+  return {
+    left: roundTenth(Math.min(...line.map((item) => item.x))),
+    right: roundTenth(Math.max(...line.map((item) => item.x + item.width))),
+    height: roundTenth(maxHeight),
+    heightSpread: roundTenth(maxHeight - Math.min(...heights)),
+  };
+};
+
+export type MeasuredLine = { text: string; layout: BlockLayout };
+
+export const buildLines = (items: PositionedItem[]): MeasuredLine[] =>
   groupIntoLines(items)
-    .map(joinLine)
-    .filter((text) => text !== "");
+    .map((line) => ({ text: joinLine(line), layout: measureLine(line) }))
+    .filter((line) => line.text !== "");
+
+export const buildLineTexts = (items: PositionedItem[]): string[] =>
+  buildLines(items).map((line) => line.text);
 
 export const extractBlocks = async (bytes: Uint8Array): Promise<Block[]> => {
   const classification = await classifyPdf(bytes);
@@ -79,13 +97,14 @@ export const extractBlocks = async (bytes: Uint8Array): Promise<Block[]> => {
         height: item.height,
       });
     }
-    buildLineTexts(items).forEach((quote, index) => {
+    buildLines(items).forEach(({ text: quote, layout }, index) => {
       blocks.push({
         id: `p${report.page}-l${index + 1}`,
         page: report.page,
         text: quote.normalize("NFC"),
         source: "text-layer",
         quote,
+        layout,
       });
     });
   }

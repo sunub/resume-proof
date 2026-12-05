@@ -85,6 +85,51 @@ test("누적 텍스트가 길어져도 짧은 물리 줄에서 연쇄가 멈춘�
   assert.equal(out[1]?.id, "d");
 });
 
+const laid = (id: string, text: string, right: number, height = 10, heightSpread = 0): Block => ({
+  ...block(id, text),
+  layout: { left: 50, right, height, heightSpread },
+});
+
+const margin = ["m1", "m2", "m3", "m4"].map((id) => laid(id, "끝.", 550));
+
+test("layout: 제목 줄(heightSpread 2)은 다음 본문 줄과 병합하지 않는다", () => {
+  const out = mergeBrokenLines([...margin, laid("a", "제목 줄", 550, 12, 2), laid("b", "본문", 300)], glue);
+  assert.equal(out.length, 6);
+});
+
+test("layout: 오른쪽 끝이 허용 범위 안이면 다음 본문 줄과 병합한다", () => {
+  const out = mergeBrokenLines([...margin, laid("a", "짧은 본문", 505), laid("b", "이어지는 줄", 300)], glue);
+  assert.equal(out.length, 5);
+  assert.equal(out[4]?.text, "짧은 본문이어지는 줄");
+  assert.deepEqual(out[4]?.layout, { left: 50, right: 300, height: 10, heightSpread: 0 });
+});
+
+test("layout: 오른쪽 끝이 pageRight보다 크게 짧으면 병합하지 않는다", () => {
+  const out = mergeBrokenLines([...margin, laid("a", full, 400), laid("b", full, 300)], glue);
+  assert.equal(out.length, 6);
+});
+
+test("layout: 높이가 2 다르면 병합하지 않는다", () => {
+  const out = mergeBrokenLines([...margin, laid("a", "본문", 550, 10), laid("b", "본문", 300, 12)], glue);
+  assert.equal(out.length, 6);
+});
+
+test("layout이 없으면 글자 수 규칙을 쓴다", () => {
+  const out = mergeBrokenLines([laid("a", "가나다라마바사", 100), block("b", full)], glue);
+  assert.equal(out.length, 1);
+});
+
+test("layout: 병합 뒤에도 연쇄가 이어진다", () => {
+  const out = mergeBrokenLines(
+    [...margin, laid("a", "가", 550), laid("b", "나", 548), laid("c", "다", 200), laid("d", "라", 300)],
+    glue,
+  );
+  assert.equal(out.length, 6);
+  assert.equal(out[4]?.text, "가나다");
+  assert.equal(out[4]?.layout?.right, 200);
+  assert.equal(out[5]?.id, "d");
+});
+
 test("마지막 물리 줄이 가득 차 있으면 계속 이어진다", () => {
   const out = mergeBrokenLines(
     [block("a", full), block("b", full), block("c", full), block("d", "가나다")],

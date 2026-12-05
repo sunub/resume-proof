@@ -62,6 +62,24 @@ test("제목과 기간 줄은 불릿에서 제외한다", () => {
   assert.deepEqual(report.achievementBlockIds, ["c"]);
 });
 
+test("고유어 결과 동사(높이고)가 있는 수치 줄은 성과 불릿이다", () => {
+  const report = achievementBullets([block("a", "정답 문서가 1위에 나오는 비율을 53%에서 71%로 높이고")]);
+  assert.equal(report.bulletCount, 1);
+  assert.equal(report.achievementCount, 1);
+});
+
+test("한자어 결과 어간(진단)이 있는 수치 줄은 성과 불릿이다", () => {
+  const report = achievementBullets([block("a", "응답 지연이 40% 늘어난 원인을 진단")]);
+  assert.equal(report.bulletCount, 1);
+  assert.equal(report.achievementCount, 1);
+});
+
+for (const text of ["백엔드 개발자 채용 3명", "평가자 위원 5명 참여 안내", "계약 확정서 2건 제출 안내"]) {
+  test(`${text} 는 동작 어간으로 잡지 않는다`, () => {
+    assert.equal(achievementBullets([block("a", text)]).bulletCount, 0);
+  });
+}
+
 test("빈 입력은 비율 0을 돌려준다", () => {
   assert.deepEqual(achievementBullets([]), {
     bulletCount: 0,
