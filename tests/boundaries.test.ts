@@ -48,3 +48,9 @@ test("검사기는 다른 기능 폴더 import를 위반으로 잡는다", () =>
   ]);
   assert.equal(violations.length, 2);
 });
+
+test("src는 cli를 import하지 않는다", () => {
+  const files = listSourceFiles(SRC).map((path) => ({ path, text: readFileSync(path, "utf8") }));
+  const offenders = files.filter(({ text }) => /from\s+["'](?:\.\.\/)+cli\//.test(text)).map(({ path }) => relative(SRC, path));
+  assert.deepEqual(offenders, []);
+});
