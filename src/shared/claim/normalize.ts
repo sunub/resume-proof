@@ -10,20 +10,30 @@ const UNIT_SCALE: Record<string, number> = {
 
 const SUFFIX_ALIAS: Record<string, string> = { 배: "x" };
 
-const NUMBER_PATTERN = /^([\d][\d,]*(?:\.\d+)?)\s*([천백만억조]*)\s*(.*)$/;
+const NUMBER_HEAD = /^(?:(?:\d[\d,]*(?:\.\d+)?[천백]?)+\s*[만억조]?)+/;
+const NUMBER_SEGMENT = /((?:\d[\d,]*(?:\.\d+)?[천백]?)+)\s*([만억조]?)/g;
+const NUMBER_PART = /(\d[\d,]*(?:\.\d+)?)([천백]?)/g;
+
+const sumSegmentParts = (parts: string): number =>
+  [...parts.matchAll(NUMBER_PART)].reduce(
+    (sum, part) => sum + Number((part[1] ?? "").replaceAll(",", "")) * (UNIT_SCALE[part[2] ?? ""] ?? 1),
+    0,
+  );
 
 const normalizeNumber = (value: string): string => {
   const text = value.trim();
-  const match = NUMBER_PATTERN.exec(text);
-  if (!match) return text.replace(/\s+/g, "").toLowerCase();
-  const amount = Number((match[1] ?? "").replaceAll(",", ""));
-  const scale = [...(match[2] ?? "")].reduce((product, unit) => product * (UNIT_SCALE[unit] ?? 1), 1);
-  const suffix = (match[3] ?? "").trim();
-  const scaled = Math.round(amount * scale * 1e6) / 1e6;
+  const head = NUMBER_HEAD.exec(text);
+  if (!head) return text.replace(/\s+/g, "").toLowerCase();
+  const amount = [...head[0].matchAll(NUMBER_SEGMENT)].reduce(
+    (sum, segment) => sum + sumSegmentParts(segment[1] ?? "") * (UNIT_SCALE[segment[2] ?? ""] ?? 1),
+    0,
+  );
+  const suffix = text.slice(head[0].length).trim();
+  const scaled = Math.round(amount * 1e6) / 1e6;
   return `${scaled}${SUFFIX_ALIAS[suffix] ?? suffix.toLowerCase()}`;
 };
 
-const PERIOD_PATTERN = /^(\d{4})(?:\s*[.\-/년]\s*(\d{1,2})\s*월?)?\s*년?$/;
+const PERIOD_PATTERN = /^(\d{4})(?:\s*[.\-/년]\s*(\d{1,2})\s*월?(?:(?:\s*[.\-/]\s*|(?<=월)\s*)\d{1,2}\s*일?)?)?\s*년?$/;
 
 const normalizePeriod = (value: string): string => {
   const text = value.trim();
