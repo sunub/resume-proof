@@ -23,9 +23,20 @@ function thresholdLine(input: ReportInput): string {
   return `합격선: ${oneDecimal(input.threshold)}${note}`;
 }
 
+function percent(weight: number): string {
+  return `${Math.round(weight * 100)}%`;
+}
+
 function itemRow(item: ReportItem): string {
-  const weight = `${Math.round(item.weight * 100)}%`;
-  return `| ${item.id} | ${oneDecimal(item.score)} | ${weight} | ${GRADE_LABELS[item.evidenceGrade]} |`;
+  return `| ${item.id} | ${oneDecimal(item.score)} | ${percent(item.weight)} | ${GRADE_LABELS[item.evidenceGrade]} |`;
+}
+
+function exclusionLines(input: ReportInput): string[] {
+  if (!input.excluded || input.excluded.length === 0) return [];
+  const names = input.excluded
+    .map((item) => `${item.id}(원래 가중치 ${percent(item.originalWeight)})`)
+    .join(", ");
+  return [`제외 항목: ${names} — 남은 항목의 가중치를 비례해 다시 나눔`];
 }
 
 function gateLine(gate: Verdict): string {
@@ -42,6 +53,7 @@ export function renderReport(input: ReportInput): string {
     "| 항목 | 점수 | 가중치 | 근거 등급 |",
     "| --- | --- | --- | --- |",
     ...input.items.map(itemRow),
+    ...exclusionLines(input),
     "",
     `총점: ${oneDecimal(input.total)}`,
     ...input.gates.map(gateLine),

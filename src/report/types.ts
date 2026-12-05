@@ -15,4 +15,5 @@ export type ReportInput = {
   passed: boolean;
   items: ReportItem[];
   gates: Verdict[];
+  excluded?: { id: string; originalWeight: number }[];
 };

@@ -161,6 +161,50 @@ test("숫자가 아닌 값은 항목 이름과 함께 거절된다", async () =>
   );
 });
 
+test("--exclude job-fit-coverage는 다섯 값으로 채점하고 리포트에 제외 줄을 낸다", async () => {
+  const { "job-fit-coverage": _omitted, ...fiveValues } = strongResume;
+  const result = (await score(
+    RESUME_RUBRIC,
+    fiveValues,
+    "--gates",
+    bothGatesPass,
+    "--exclude",
+    "job-fit-coverage",
+  )) as ScoreResult & { excluded: { id: string; originalWeight: number }[]; itemScores: Record<string, number> };
+  assert.equal(result.finalPassed, true);
+  assert.equal(Object.keys(result.itemScores).length, 5);
+  assert.deepEqual(
+    result.excluded.map((item) => item.id),
+    ["job-fit-coverage"],
+  );
+  assert.match(result.report, /제외 항목: job-fit-coverage\(원래 가중치 \d+%\) — 남은 항목의 가중치를 비례해 다시 나눔/);
+});
+
+test("--exclude 항목 값이 values에 있어도 무시한다", async () => {
+  const result = await score(RESUME_RUBRIC, strongResume, "--gates", bothGatesPass, "--exclude", "job-fit-coverage");
+  assert.equal(result.finalPassed, true);
+});
+
+test("--exclude의 모르는 이름은 거절된다", async () => {
+  await assert.rejects(score(RESUME_RUBRIC, strongResume, "--gates", bothGatesPass, "--exclude", "nope"), /nope/);
+});
+
+test("--exclude로 모든 항목을 빼면 거절된다", async () => {
+  await assert.rejects(
+    score(RESUME_RUBRIC, strongResume, "--gates", bothGatesPass, "--exclude", Object.keys(strongResume).join(",")),
+    /every item/,
+  );
+});
+
+test("--exclude를 써도 게이트는 여전히 필요하다", async () => {
+  const { "job-fit-coverage": _omitted, ...fiveValues } = strongResume;
+  await assert.rejects(
+    score(RESUME_RUBRIC, fiveValues, "--gates", factOnly, "--exclude", "job-fit-coverage"),
+    /consistency/,
+  );
+  await assert.rejects(score(RESUME_RUBRIC, fiveValues, "--exclude", "job-fit-coverage"), UsageError);
+});
+
 test("score는 main을 통해 JSON을 낸다", () => {
   const result = spawnSync(
     "node",
