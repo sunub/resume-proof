@@ -53,3 +53,14 @@
 - 워커마다 판단이 대화에 쌓여 토큰이 늘고, 같은 wave도 판단에 따라 달라질 수 있다.
 - agy의 한도는 계정 단위일 수 있다. 모델을 바꿔도 같은 한도에 걸리는지는 확인하지 않았다.
 - `blocked` 이벤트는 agy에서 아직 관찰하지 못했다. 이 모드(auto)에서는 질문 없이 실행되었다.
+
+## 단일 Claude Code 워커로 구동할 때 (실제로 겪은 것)
+
+한도나 토큰 때문에 워커를 하나로 줄이면 agy 대신 `claude`를 rex로 띄운다.
+
+- 실행: `rex run --json --split=below --focus=false --label claude-<name> -c <worktree> -- claude --model claude-sonnet-5-5 --permission-mode acceptEdits --allowedTools "Bash(npm run typecheck)" "Bash(npm test)" "Bash(node:*)" "Bash(git status:*)" "Bash(git diff:*)" "Bash(ls:*)"`
+- 첫 화면의 폴더 신뢰 질문은 기본 선택이 `No, exit`이다. `rex send-key down` 다음 `enter`로 승인한다.
+- Claude Code는 rex에 `program_status`를 직접 보고한다(`working`, `done`, `blocked`와 `msg`).
+- 작업 명세는 worktree를 만들기 전에 커밋한다. 아니면 worktree 안에 사본이 없어서 워커가 worktree 밖 파일 읽기 승인을 요청한다.
+- 워커에게 "파이프, 리다이렉트, 세미콜론, `&&`, 중괄호 확장 없이 `npm run typecheck`와 `npm test`만 실행하라"고 처음부터 지시한다. 붙이면 아무도 답할 수 없는 승인 요청으로 막힌다.
+- `blocked`가 오면 감독관이 승인하지 않는다(자동 모드 분류기가 거부한다). Esc로 취소하고 원인을 고쳐 다시 지시한다.
