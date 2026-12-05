@@ -23,7 +23,7 @@ description: 한국어 개발자·AI 엔지니어 포트폴리오(PDF 또는 웹
 4. **게이트.** `check-facts`(포트폴리오 주장 대 정본)와 `check-consistency`(이력서 주장 대 포트폴리오 주장)를 실행해 결과를 `gates.json`에 모은다. 경고(`warnings`, 역할 동사가 이력서보다 약함)는 리포트에 함께 적는다. 이 도구의 정합성 규칙은 포트폴리오의 모든 수치, 기간, 회사명이 이력서에 있어야 한다고 가정한다. 포트폴리오에만 있는 세부 수치도 위반으로 잡히므로 사용자에게 사실 확인을 요청한다.
 5. **웹 지표.** 웹 포트폴리오면 `metrics-web <url> --runs 3`을 실행한다. 로컬에서 볼 수 있는 URL이어야 한다.
 6. **판정 루프 3개.** `modes/ux.md`, `modes/persuasion.md`, `modes/cold-reader.md` 순서로 각각 3회 판정한다. 루프마다 `judge <history.json>`으로 반복 여부를 결정한다. 파생물(문구, 구성)만 고친다.
-7. **점수.** `score .claude/skills/portfolio/rubric.json values.json --gates gates.json`을 실행하고 리포트를 그대로 보여 준다. `values.json`의 `lcp-seconds`는 `lcpMs.median / 1000`, `cls`는 `cls.median`, `mobile-fit`은 가로 스크롤이 있으면 1 아니면 0, `small-target-ratio`는 `smallTargets.below24 / smallTargets.total`(총계가 0이면 0)이다.
+7. **점수.** `score .claude/skills/portfolio/rubric.json values.json --gates gates.json`을 실행하고 리포트를 그대로 보여 준다. `values.json`의 `lcp-seconds`는 `lcpMs.median / 1000`, `cls`는 `cls.median`, `mobile-fit`은 가로 스크롤이 있으면 1 아니면 0, `small-target-ratio`는 `smallTargets.below24 / smallTargets.total`(총계가 0이면 0)이다. 웹 URL이 없으면 `--exclude lcp-seconds,cls,mobile-fit,small-target-ratio`를 붙이고, 리포트의 "제외 항목" 줄을 사용자에게 그대로 보여 준다.
 8. **종료.** `stagnated`나 `max-iterations`면 멈추고 부족한 자료를 사용자에게 돌려준다.
 
 ## 근거 수준
