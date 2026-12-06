@@ -2,6 +2,5 @@ node_modules/
 data/
 .DS_Store
 docs/research/**/.jobs/
-career-ops/
 work/runs/
 models/

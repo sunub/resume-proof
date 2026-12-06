@@ -69,18 +69,17 @@ career-ops에는 "포트폴리오" 기능이 없다. 가장 가까운 것은 증
 12. 대화형 체크포인트가 있는 모드를 서브에이전트에 위임 금지.
 13. 침묵 통과(0건 추출을 "문제 없음"으로 처리) → 스킵/미평가를 일급 상태로 노출.
 
-## 5. 제안하는 시작 구조 (초안, 확정 아님)
+## 5. 현재 구조
+
+초안과 달리 구현은 TypeScript이고 출력은 Markdown이다. 구조와 사용법은 루트 `README.md`에 있다.
 
 ```
-resume-ops/
-├─ .agents/skills/resume/SKILL.md        # 정본 라우터
-├─ .agents/skills/portfolio/SKILL.md
-├─ modes/ (_shared, _profile.template, _custom.template, resume/*, portfolio/*)
-├─ lib/ (path-resolver, payload-schema, template-manifest)
-├─ scripts/ (build-resume, build-portfolio, verify-facts, verify-structure, verify-ats)
-├─ templates/ (sections/*, theme)
-├─ tests/ (router-size, docs-router-sync, custom-rule-every-path, pdf-text)
-└─ docs/
+resume-proof/
+├─ .claude/skills/resume-eval/           # 이력서 평가 스킬
+├─ .claude/skills/portfolio-crosscheck/  # 이력서-포트폴리오 대조 스킬
+├─ cli/                                  # 스킬 진입점(조합만)
+├─ src/<기능>/, src/shared/<역할>/       # 기능 폴더와 공유 코드
+├─ tests/, golden/, scripts/, docs/
 ```
 
-다음 단계로 정해야 할 것: ① 출력 포맷(HTML→PDF만 / LaTeX 포함), ② 한국어 1급 지원 여부, ③ portfolio 산출물 형태(정적 웹 / PDF / 둘 다), ④ 배포 대상 하네스(Claude만 / 다중). 이 네 가지에 따라 §3의 "선택 채택" 범위가 달라진다.
+초안의 열린 질문은 다음과 같이 정해졌다: ① 출력은 Markdown이며 PDF 마무리는 사용자가 한다, ② 한국어를 1급으로 지원한다, ③ 포트폴리오 산출물은 점수 없는 대조 리포트다, ④ 배포 대상 하네스는 Claude다.

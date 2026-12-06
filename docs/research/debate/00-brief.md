@@ -5,7 +5,7 @@
 - 입력으로 사용자가 PDF(기존 이력서, 포트폴리오 PDF, 채용공고 PDF)를 줄 수 있다.
 - 한국어 분석은 정규식+사전을 쓰다가 미등록어·부정확성 문제를 겪었고, 형태소 분석기(Kiwi)를 쓰기로 결정함(이미 결정, 토론 대상 아님).
 - 근거 자료(읽어볼 것): /Users/sunub/workspace/obsidian-mcp-server/docs/search-quality-evaluation.md (Kiwi 0.817/0.840/0.780 등 비교, Kiwi WASM 비용, BM25F+2-gram, nori 비교), docs/rag-study/lab/tokenize.mjs, src/shared/vault-ops/types.ts (.pdf 처리 여부), docs/rag-study-guide.md.
-- 이 프로젝트의 앞선 조사: /Users/sunub/workspace/resume-ops/docs/career-ops-analysis.md, docs/research/02-resume.md(PDF 텍스트 레이어 문제), 09-academic-evaluation-evidence.md(claim 검증).
+- 이 프로젝트의 앞선 조사: docs/career-ops-analysis.md, docs/research/02-resume.md(PDF 텍스트 레이어 문제), 09-academic-evaluation-evidence.md(claim 검증).
 
 ## 토론 대상 주장 (THESIS)
 "PDF는 '레이아웃 보존 텍스트 추출 → 한글 정규화(NFC, 자모 분리·리가처·하이픈 줄바꿈 복원) → 섹션/불릿 분할 → Kiwi 형태소 분석으로 claim 추출' 순서로 처리한다.

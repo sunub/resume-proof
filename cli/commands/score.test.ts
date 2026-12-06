@@ -9,7 +9,6 @@ import { UsageError } from "../io.ts";
 import { run } from "./score.ts";
 
 const RESUME_RUBRIC = ".claude/skills/resume-eval/rubric.json";
-const PORTFOLIO_RUBRIC = ".claude/skills/portfolio-crosscheck/rubric.json";
 
 const dir = mkdtempSync(join(tmpdir(), "score-"));
 
@@ -45,25 +44,6 @@ const weakResume = {
   "top-scan": 2,
   readability: 2,
 };
-const strongPortfolio = {
-  "lcp-seconds": 1.0,
-  cls: 0.01,
-  "mobile-fit": 0,
-  "small-target-ratio": 0,
-  "ux-loop": 5,
-  "persuasion-loop": 5,
-  "cold-reader-loop": 5,
-};
-const weakPortfolio = {
-  "lcp-seconds": 4.0,
-  cls: 0.25,
-  "mobile-fit": 1,
-  "small-target-ratio": 0.3,
-  "ux-loop": 2,
-  "persuasion-loop": 2,
-  "cold-reader-loop": 2,
-};
-
 type ScoreResult = {
   total: number;
   passed: boolean;
@@ -89,18 +69,6 @@ test("이력서 루브릭: 낮은 값은 총점에서 불합격한다", async ()
   assert.equal(result.passed, false);
   assert.equal(result.finalPassed, false);
   assert.match(result.report, /최종 판정: 불합격/);
-});
-
-test("포트폴리오 루브릭: 높은 값은 합격한다", async () => {
-  const result = await score(PORTFOLIO_RUBRIC, strongPortfolio, "--gates", bothGatesPass);
-  assert.equal(result.passed, true);
-  assert.equal(result.finalPassed, true);
-});
-
-test("포트폴리오 루브릭: 낮은 값은 총점에서 불합격한다", async () => {
-  const result = await score(PORTFOLIO_RUBRIC, weakPortfolio, "--gates", bothGatesPass);
-  assert.equal(result.passed, false);
-  assert.equal(result.finalPassed, false);
 });
 
 test("게이트가 불합격이면 총점이 통과해도 finalPassed는 false다", async () => {
