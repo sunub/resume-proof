@@ -5,6 +5,7 @@ const COMMANDS = [
   "claims",
   "check-facts",
   "check-consistency",
+  "cross-check",
   "metrics-resume",
   "metrics-web",
   "score",

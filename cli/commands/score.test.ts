@@ -8,7 +8,7 @@ import type { Verdict } from "../../src/shared/verdict/verdict.ts";
 import { UsageError } from "../io.ts";
 import { run } from "./score.ts";
 
-const RESUME_RUBRIC = ".claude/skills/resume/rubric.json";
+const RESUME_RUBRIC = ".claude/skills/resume-eval/rubric.json";
 const PORTFOLIO_RUBRIC = ".claude/skills/portfolio/rubric.json";
 
 const dir = mkdtempSync(join(tmpdir(), "score-"));

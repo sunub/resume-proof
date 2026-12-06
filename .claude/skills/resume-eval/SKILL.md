@@ -1,5 +1,5 @@
 ---
-name: resume
+name: resume-eval
 description: 한국어 개발자·AI 엔지니어 이력서를 코드로 텍스트 추출·사실 검증·지표 측정해 5점 만점으로 평가하고 개선 방향을 Markdown으로 낸다. 이력서 평가, 이력서 PDF 점검, 직무 적합성 확인 요청에 사용한다.
 ---
 
@@ -24,7 +24,7 @@ description: 한국어 개발자·AI 엔지니어 이력서를 코드로 텍스�
 5. **사실 게이트.** 평가 대상 초안의 주장과 정본의 주장을 `check-facts`로 비교해 `gates.json`에 모은다. 회사 별칭이 있으면 `--aliases`를 쓴다.
 6. **지표 측정.** 채용 공고가 있으면 요구사항 목록(`{ id, keywords, required }`)을 만들어 `metrics-resume <blocks.json> --requirements <file>`을 실행한다. 키워드는 공고 문구와 동의어를 함께 넣는다. 공고가 없으면 `metrics-resume`에 `--requirements`를 주지 않고(`jobFit`은 `null`), 8단계의 `score`에 `--exclude job-fit-coverage`를 붙인다. 리포트의 "제외 항목" 줄과 남은 가중치가 다시 나뉘었다는 사실을 사용자에게 그대로 보여 준다.
 7. **판정 항목.** 상단 스캔 가능성과 가독성은 `modes/judge.md`의 기준으로 각각 3회 판정한다. 3회 판정의 점수는 `judge`로 모은다.
-8. **점수.** 지표 값과 판정 점수를 `values.json`에 모아 `score .claude/skills/resume/rubric.json values.json --gates gates.json --require-gates fact`를 실행한다(공고가 없으면 `--exclude job-fit-coverage` 추가). 리포트 `report`를 그대로 사용자에게 보여 준다. 성취 비율과 문제해결 근거는 규칙 기반 대리 지표다. 텍스트를 직접 읽어 수치가 들어 있는 `-` 불릿 수를 세고, 직접 센 비율이 도구 값과 0.2보다 크게 다르면 두 점수를 모두 보고하면서 어느 쪽이 도구 값인지 밝힌다.
+8. **점수.** 지표 값과 판정 점수를 `values.json`에 모아 `score .claude/skills/resume-eval/rubric.json values.json --gates gates.json --require-gates fact`를 실행한다(공고가 없으면 `--exclude job-fit-coverage` 추가). 리포트 `report`를 그대로 사용자에게 보여 준다. 성취 비율과 문제해결 근거는 규칙 기반 대리 지표다. 텍스트를 직접 읽어 수치가 들어 있는 `-` 불릿 수를 세고, 직접 센 비율이 도구 값과 0.2보다 크게 다르면 두 점수를 모두 보고하면서 어느 쪽이 도구 값인지 밝힌다.
 9. **개선 루프.** `finalPassed`가 false이고 파생물을 고칠 수 있는 항목이면 문장 표현만 고치고 7~8을 반복한다. 반복 판단은 `judge <history.json>`의 결과(`passed`, `stagnated`, `max-iterations`, `continue`)를 따른다. `stagnated`나 `max-iterations`면 멈추고 `missingMaterials`와 부족한 자료를 사용자에게 돌려준다.
 
 ## 항목과 근거 수준
