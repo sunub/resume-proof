@@ -1,5 +1,5 @@
 ---
-name: portfolio
+name: portfolio-crosscheck
 description: 한국어 개발자·AI 엔지니어 이력서와 포트폴리오(PDF 이미지 또는 웹)가 서로 일치하는지, 포트폴리오가 이력서를 충분히 논리적으로 뒷받침하는지 대조해 Markdown 리포트로 낸다. 점수는 내지 않는다. 이력서와 포트폴리오 일치 점검, 포트폴리오 근거 확인 요청에 사용한다.
 ---
 
